@@ -1,11 +1,6 @@
-﻿@if(Users is not null && Leaderboard is not null)
+﻿@if(Users is not null && Leaderboard is not null && Leaderboard.Count > 0)
 {
     <div class="d-flex quiz-page min-vh-100">
-        <div class="d-flex flex-column firework-column">
-            <div class="firework"></div>
-            <div class="firework"></div>
-            <div class="firework"></div>
-        </div>
         <div class="d-flex flex-column justify-content-center align-items-center podium-column">
             <div class="my-3 fs-4">Congratulations to our winner,</div>
             <div class="my-3 fs-1 fw-bold">@(Users[Leaderboard.OrderByDescending(r => r.Value).First().Key])</div>
@@ -38,8 +33,13 @@
             </div>
     
         </div>
-        <div class="d-flex flex-column firework-column">
-        </div>
+    </div>
+}
+else
+{
+    <div class="quiz-page presenter-empty-results">
+        <h1>Quiz complete!</h1>
+        <p>There are no player scores to show.</p>
     </div>
 }
 

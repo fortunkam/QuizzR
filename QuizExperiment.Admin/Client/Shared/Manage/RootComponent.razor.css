@@ -1,0 +1,122 @@
+.admin-library {
+    min-height: 100vh;
+    padding: 6rem clamp(1rem, 5vw, 4rem) 4rem;
+    color: #07333d;
+    background:
+        radial-gradient(circle at 0 100%, #f8b32e 0 3rem, transparent 3.05rem),
+        radial-gradient(circle at 100% 100%, #258184 0 3rem, transparent 3.05rem),
+        #faf1df;
+}
+
+.library-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+.library-heading h1 {
+    margin: 0;
+    color: #07333d;
+    font-size: clamp(2.2rem, 4vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.library-heading p { margin: .5rem 0 0; }
+.library-actions, .quiz-manage-item-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+
+.library-button, .admin-library .btn-copilot {
+    min-height: 44px;
+    padding: .65rem 1rem;
+    border: 1px solid transparent;
+    border-radius: .9rem 1.1rem .85rem 1rem;
+    font-weight: 800;
+    line-height: 1.2;
+    cursor: pointer;
+    box-shadow: 0 2px 3px rgba(74, 48, 23, .18);
+}
+
+.library-button span { font-size: 1.25em; vertical-align: middle; }
+.create-action, .edit-action { background: #ffb629; border-color: #db9014; color: #07333d; }
+.present-action, .admin-library .btn-copilot { background: #126a6d; border-color: #075256; color: #fff; }
+.delete-action { background: #ba3025; border-color: #98241c; color: #fff; }
+.create-action:hover, .edit-action:hover { background: #f5a919; }
+.present-action:hover, .admin-library .btn-copilot:hover { background: #07575a; color: #fff; }
+.delete-action:hover { background: #9e261d; }
+
+.admin-library button:focus-visible {
+    outline: 3px solid #07333d;
+    outline-offset: 3px;
+}
+
+.quiz-manage-controls-container { padding: 1.5rem 0 1rem; }
+.quiz-manage-breadcrumb-container { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; overflow-wrap: anywhere; }
+.btn-breadcrumb { min-height: 44px; color: #07575a; font-weight: 700; text-decoration: underline; }
+.library-empty { padding: 2rem; background: #fffaf0; border: 2px dashed #aa9684; border-radius: 1rem; }
+
+.quiz-manage-items-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 25rem), 1fr));
+    gap: 1rem;
+    width: 100%;
+    padding: 0;
+    max-height: none;
+    overflow: visible;
+}
+
+.quiz-manage-item-container {
+    width: auto;
+    height: auto;
+    min-width: 0;
+    margin: 0;
+    color: #07333d;
+    overflow-wrap: anywhere;
+}
+
+.folder-card, .folder-card:hover {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 4.5rem;
+    padding: .7rem 1rem;
+    border: 1px solid #e6d4b8;
+    border-radius: 1rem;
+    background: #f2e4cc;
+    box-shadow: none;
+    text-align: left;
+    cursor: pointer;
+}
+
+.folder-card:hover { background: #ead9bc; }
+.folder-icon { flex: 0 0 3rem; width: 3rem; height: 2.5rem; }
+.folder-title { flex: 1; font-size: 1.2rem; font-weight: 800; }
+.folder-arrow { font-size: 2rem; line-height: 1; }
+
+.quiz-card, .quiz-card:hover {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1.2rem;
+    border: 1px solid #e3d2b7;
+    border-radius: 1.1rem 1.25rem 1rem 1.15rem;
+    background: #fff8e9;
+    box-shadow: 0 2px 4px rgba(74, 48, 23, .15);
+}
+
+.quiz-card-content { display: flex; align-items: flex-start; gap: 1rem; flex: 1; min-width: 0; }
+.quiz-graphic { flex: 0 0 7rem; width: 7rem; height: 7rem; border-radius: 1rem; }
+.quiz-manage-item-details { flex: 1; min-width: 0; margin: 0; }
+.quiz-manage-item-title { margin: 0 0 .4rem; font-size: 1.45rem; font-weight: 800; }
+.quiz-manage-item-questions, .quiz-manage-item-last-modified { margin-top: .3rem; }
+.quiz-manage-item-last-modified { font-size: .875rem; }
+.quiz-manage-item-controls { margin: 1.2rem 0 0; }
+.quiz-manage-item-controls .library-button { flex: 1 1 auto; }
+
+@media (max-width: 420px) {
+    .admin-library { padding-inline: 1rem; }
+    .quiz-graphic { flex-basis: 5rem; width: 5rem; height: 5rem; }
+    .quiz-card { padding: 1rem; }
+}

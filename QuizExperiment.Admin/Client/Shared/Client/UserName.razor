@@ -1,22 +1,23 @@
-﻿<div class="d-flex flex-column min-vh-100 justify-content-center align-items-center">
-    <div class="my-3 fs-2 fw-bold px-3 text-center">How would you like to be known?</div>
-    <div class="my-3 fs-4 px-3 text-center">Enter your username below</div>
-    <div class="my-3">
-        <input class="form-control text-center fs-5 input-text-field"
-               @bind="userName" @bind:event="oninput" placeholder="Username" maxlength="20" @onkeydown="@Enter" />
-               @if(showValidation)
+﻿<section class="player-welcome" aria-labelledby="name-title">
+    <div class="player-paper-card">
+        <p class="player-kicker">Make a name tag</p>
+        <h1 id="name-title">How would you like to be known?</h1>
+        <p>Pick a name for the quiz.</p>
+        <label class="player-field" for="player-name">Username</label>
+        <input id="player-name" class="form-control player-input"
+               @bind="userName" @bind:event="oninput" placeholder="Username" maxlength="20" @onkeydown="@Enter"
+               aria-invalid="@showValidation" aria-describedby="@(showValidation ? "name-error" : null)" />
+        @if(showValidation)
         {
-            <div class="invalid-feedback invalid-feedback-quiz">
+            <div id="name-error" class="invalid-feedback invalid-feedback-quiz" role="alert">
                 Please choose a username.
             </div>
         }
-        
+        <button class="btn btn-primary-action player-next" @onclick="@Submit">
+            Next <span aria-hidden="true">→</span>
+        </button>
     </div>
-    <button class="btn btn-success my-3 btn-primary-action"
-            @onclick="@Submit">
-        Next
-    </button>
-</div>
+</section>
 
 @code {
     private string? userName;

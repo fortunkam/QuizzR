@@ -23,7 +23,7 @@
 
 }
 
-<div class="d-flex flex-column min-vh-100 justify-content-center align-items-center quiz-page">
+<div class="d-flex flex-column min-vh-100 justify-content-center align-items-center quiz-page presenter-result">
     <div class="next-question-fixed-container">
         <button class="btn btn-success my-3 btn-primary-action" @onclick="@(e=> OnNextQuestion.InvokeAsync())">
             NEXT >
@@ -32,12 +32,12 @@
     <div class="my-3 fs-4">The correct answer is</div>
     @if (!string.IsNullOrWhiteSpace(correctButtonName))
     {
-        <button class="btn btn-correct-answer btn-answer-@correctAnswerIndex" value="@correctButtonName"><span>@correctButtonName</span></button>
+        <div class="btn btn-correct-answer btn-answer-@correctAnswerIndex"><span>@correctButtonName</span></div>
     }
 
     @if(string.Compare(correctButtonName, correctAnswerText, true) != 0)
     {
-        <div class="my-3 fs-2 fw-bold">@correctAnswerText</div>
+        <div class="my-3 fs-2 fw-bold presenter-correct-text">@correctAnswerText</div>
     }
 
     @{

@@ -9,60 +9,49 @@
 
 @if (_isLoaded)
 {
-    <QuizExperiment.Admin.Client.Shared.Components.TitleBar Name="Quiz Manager" />
-
-    <div class="d-flex flex-column justify-content-center align-items-center">
-        <div class="d-flex min-vw-100 quiz-manage-controls-container">
+    <main class="admin-library">
+        <header class="library-heading">
+            <div><h1>Quiz Manager</h1><p>Gather, create and share your quizzes.</p></div>
+            <div class="library-actions">
+                <button class="library-button create-action" @onclick="AddNewQuestionSet"><span aria-hidden="true">＋</span> Create new quiz</button>
+                <button class="btn btn-copilot" @onclick="ShowQuizCopilotModal" aria-label="Create a quiz with AI">
+                    <img src="images/copilot.png" height="30" alt="" /> Create with AI
+                </button>
+            </div>
+        </header>
+        <div class="quiz-manage-controls-container">
             <div class="quiz-manage-search-container flex-grow-1">
-                <div class="quiz-manage-breadcrumb-container">
+                <nav class="quiz-manage-breadcrumb-container" aria-label="Quiz folders">
                     @if (!string.IsNullOrWhiteSpace(_folderFilter))
                     {
                         var filterSegements = _folderFilter.Split("/");
 
-
-                        <button class="btn btn-success my-3 btn-breadcrumb" @onclick="()=>BrowseFolder(HomeFilter)">
-                            🏠
+                        <button class="btn btn-breadcrumb" @onclick="()=>BrowseFolder(HomeFilter)">
+                            All quizzes
                         </button>
-                        @foreach (var segment in filterSegements)
+                        @for (var i = 0; i < filterSegements.Length; i++)
                         {
-                            var aggregatePath = "";
-                            foreach(var innerSeg in filterSegements)
-                            {
-
-                                if (aggregatePath == "")
-                                {
-                                    aggregatePath = innerSeg;
-                                }
-                                else
-                                {
-                                    aggregatePath = aggregatePath + "/" + innerSeg;
-                                }
-
-                                if (innerSeg == segment)
-                                {
-                                    break;
-                                }
-                            }
-
-                            <span>/</span>
-                            <button class="btn btn-success my-3 btn-breadcrumb" @onclick="()=>BrowseFolder(aggregatePath)">
+                            var segment = filterSegements[i];
+                            var aggregatePath = string.Join("/", filterSegements.Take(i + 1));
+                            <span aria-hidden="true">/</span>
+                            <button class="btn btn-breadcrumb" @onclick="()=>BrowseFolder(aggregatePath)">
                                 @segment
                             </button>
                         }
                     }
-                </div>
-            </div>
-            <div class="quiz-manage-create-new-container">
-                <button class="btn btn-success my-3 btn-primary-action" @onclick="AddNewQuestionSet">
-                    CREATE NEW QUIZ >
-                </button>
-                <button class="btn btn-success btn-copilot" style="padding:3px" @onclick="ShowQuizCopilotModal">
-                    <img src="images/copilot.png" style="height:30px;" />
-                </button>
+                    else
+                    {
+                        <span>All quizzes</span>
+                    }
+                </nav>
             </div>
         </div>
 
-        <div class="d-flex flex-grow-1 quiz-manage-items-container flex-wrap align-items-start">
+        @if (_folders.Count == 0 && _questionSets.Count == 0)
+        {
+            <div class="library-empty">No quizzes here yet. Create a quiz to get started.</div>
+        }
+        <div class="quiz-manage-items-container">
             @foreach (var a in _folders)
             {
                 var fullFolderPath="";
@@ -74,48 +63,51 @@
                 {
                     fullFolderPath = _folderFilter + "/" + a;
                 }
-                <div class="d-flex flex-column quiz-manage-item-container" @onclick="()=>BrowseFolder(fullFolderPath)">
-                    <div class="flex-grow-1 quiz-manage-item-details">
-                        <div class="quiz-manage-item-folder">
-                            <div class="quiz-manage-item-folder-icon">📁</div>
-                            <div class="quiz-manage-item-folder-title fs-3 fw-bold">@a</div>
-                        </div>
-                    </div>
-                </div>
+                <button class="quiz-manage-item-container folder-card" @onclick="()=>BrowseFolder(fullFolderPath)">
+                    <svg class="folder-icon" viewBox="0 0 48 40" aria-hidden="true" focusable="false">
+                        <path d="M3 9a5 5 0 0 1 5-5h10l4 5h18a5 5 0 0 1 5 5v20a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="#ffb629" stroke="#c77c08" stroke-width="1.5" />
+                        <path d="M3 19a5 5 0 0 1 5-5h34a3 3 0 0 1 3 4l-3 16a4 4 0 0 1-4 3H6a3 3 0 0 1-3-3z" fill="#ffbd36" stroke="#c77c08" stroke-width="1.5" />
+                    </svg>
+                    <span class="folder-title">@a</span>
+                    <span class="folder-arrow" aria-hidden="true">›</span>
+                </button>
             }
 
             @foreach (var a in _questionSets)
             {
-                <div class="d-flex flex-column quiz-manage-item-container ">
-                    <div class="d-flex quiz-manage-item-controls">
-                        <div class="flex-grow-1">
-                            <button class="quiz-manage-item-present" title="Present this quiz" @onclick="()=>PresentQuestionSet(a.Id)">
-                                <div class="quiz-manage-item-present-triangle"></div>
-                            </button>
+                var quizTitle = string.IsNullOrWhiteSpace(a.Title) ? "Untitled quiz" : a.Title;
+                <article class="quiz-manage-item-container quiz-card">
+                    <div class="quiz-card-content">
+                        <svg class="quiz-graphic" viewBox="0 0 112 112" aria-hidden="true" focusable="false">
+                            <rect width="112" height="112" rx="18" fill="#573149" />
+                            <path d="M0 85c17-17 28-4 34 8 12-6 22 0 26 19H0z" fill="#14787b" />
+                            <circle cx="57" cy="55" r="26" fill="#ffb629" />
+                            <ellipse cx="57" cy="55" rx="43" ry="12" transform="rotate(-28 57 55)" fill="none" stroke="#db4a39" stroke-width="7" />
+                            <path d="M22 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM93 75l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffbd36" />
+                        </svg>
+                        <div class="quiz-manage-item-details">
+                            <h2 class="quiz-manage-item-title">@quizTitle</h2>
+                            @if (!string.IsNullOrWhiteSpace(a.FolderPath))
+                            {
+                                <div>@a.FolderPath</div>
+                            }
+                            @if (a.QuestionCount.HasValue)
+                            {
+                                <div class="quiz-manage-item-questions">@a.QuestionCount questions</div>
+                            }
+                            <div class="quiz-manage-item-last-modified">Last modified: @a.LastModified?.ToString("yyyy/MM/dd")</div>
                         </div>
-                        <button class="quiz-manage-item-edit" title="edit" @onclick="()=>EditQuestionSet(a.Id)">
-                            ✏️
-                        </button>
-                        <button class="quiz-manage-item-delete" title="delete" @onclick="()=>DeleteQuestionSet(a.Id)">
-                            🗑️
-                        </button>
                     </div>
-
-                    <div class="flex-grow-1 quiz-manage-item-details">
-                        <div class="quiz-manage-item-title fs-3 fw-bold">@a.Title</div>
-                        <div class="quiz-manage-item-title">@a.FolderPath</div>
-                        @if (a.QuestionCount.HasValue)
-                        {
-                            <div class="quiz-manage-item-questions fs-5">@a.QuestionCount Questions</div>
-                        }
-                        <div class="quiz-manage-item-last-modified fs-5">Last modified: @a.LastModified?.ToString("yyyy/MM/dd")</div>
+                    <div class="quiz-manage-item-controls">
+                        <button class="library-button present-action" @onclick="()=>PresentQuestionSet(a.Id)" aria-label="@($"Present {quizTitle}")"><span aria-hidden="true">▶</span> Present</button>
+                        <button class="library-button edit-action" @onclick="()=>EditQuestionSet(a.Id)" aria-label="@($"Edit {quizTitle}")"><span aria-hidden="true">✎</span> Edit</button>
+                        <button class="library-button delete-action" @onclick="()=>DeleteQuestionSet(a.Id)" aria-label="@($"Delete {quizTitle}")"><span aria-hidden="true">×</span> Delete</button>
                     </div>
-
-                </div>
+                </article>
             }
 
         </div>
-    </div>
+    </main>
     <Blazorise.Modal @ref="confirmDelete">
         <Blazorise.ModalContent Centered>
             <Blazorise.ModalHeader>
@@ -132,6 +124,10 @@
     </Blazorise.Modal>
     <CopilotQuizRequestModal @ref="_quizCopilotModal" AddNewQuiz="@OnAddGeneratedQuiz" />
 }
+else
+{
+    <main class="admin-library"><p role="status">@(_loadError ?? "Loading your quizzes…")</p></main>
+}
 
 @code {
     [Parameter]
@@ -142,6 +138,7 @@
     private List<string?> _folders = new List<string?>();
 
     private bool _isLoaded = false; 
+    private string? _loadError;
 
     private string? _userId;
 
@@ -170,6 +167,7 @@
         {
             var errorMessage = response.ReasonPhrase;
             Console.WriteLine($"There was an error getting the list of quizzes! {errorMessage}");
+            _loadError = "Unable to load your quizzes. Please refresh and try again.";
             return;
         }
 
@@ -190,7 +188,9 @@
                                 .OrderByDescending(r => r.LastModified).ToList();
         }
 
-        _folders = questionSetSummary.Where(k => k.FolderPath.StartsWith(_folderFilter ?? "") 
+        var folderPrefix = string.IsNullOrWhiteSpace(_folderFilter) ? "" : _folderFilter + "/";
+        _folders = questionSetSummary.Where(k => !string.IsNullOrWhiteSpace(k.FolderPath)
+                                            && k.FolderPath.StartsWith(folderPrefix)
                                             && k.FolderPath != (_folderFilter ?? ""))
                                 .Select(k => string.IsNullOrWhiteSpace(_folderFilter)
                                             ? k.FolderPath.Split("/")[0] 

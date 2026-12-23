@@ -6,6 +6,9 @@
 OnAnswerSubmit="@AnswerQuestion" />  
 
 @code {  
+    [SupplyParameterFromQuery(Name = "long")]
+    public bool LongAnswers { get; set; }
+
     private QuizModels.ClientMultipleChoiceQuestion _currentQuestion = new QuizModels.ClientMultipleChoiceQuestion
     {  
         Title = "This is a test Question, it goes on a bit, in fact it goes on for ages and ages and ages",  
@@ -18,6 +21,20 @@ OnAnswerSubmit="@AnswerQuestion" />
         },  
         ImageUrl = "https://imgur.com/NkMONh3"  
     };  
+
+    protected override void OnInitialized()
+    {
+        if (LongAnswers)
+        {
+            _currentQuestion.Options = new List<string>
+            {
+                string.Concat(Enumerable.Repeat("A long answer with words and punctuation. ", 8)),
+                string.Concat(Enumerable.Repeat("An extraordinarilylongunbrokenwordforwrapping ", 8)),
+                string.Concat(Enumerable.Repeat("日本語 café naïve 🎉 — readable answer. ", 9)),
+                string.Concat(Enumerable.Repeat("Another detailed answer for the quiz player. ", 8))
+            };
+        }
+    }
 
     private void AnswerQuestion(QuizModels.ClientAnswer answerIndex)
     {

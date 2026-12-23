@@ -1,13 +1,15 @@
-﻿<div class="d-flex flex-column min-vh-100 justify-content-center align-items-center">
-    <div class="my-3 fs-2 fw-bold px-3 text-center">Hello @UserName</div>
-    <div class="my-3 fs-4 px-3 text-center">Just waiting for players to join</div>
-    <div class="my-3 fs-4 px-3 text-center">Your host will start the quiz shortly.</div>
-    <div class="my-3 loading-animation">
+﻿<section class="player-welcome" aria-labelledby="waiting-title">
+    <div class="player-paper-card player-status-card" role="status">
+        <p class="player-kicker">You're in!</p>
+        <h1 id="waiting-title">Hello @UserName</h1>
+        <p>Just waiting for players to join. Your host will start the quiz shortly.</p>
+        <div class="loading-animation" aria-hidden="true">
         <span class="loading-animation-item loading-animation-item-1"></span>
         <span class="loading-animation-item loading-animation-item-2"></span>
         <span class="loading-animation-item loading-animation-item-3"></span>
+        </div>
     </div>
-</div>
+</section>
 
 @code {
     [Parameter]

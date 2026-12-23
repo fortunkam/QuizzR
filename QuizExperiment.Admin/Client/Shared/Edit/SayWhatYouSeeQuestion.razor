@@ -14,6 +14,7 @@
         }
         <CommonQuestion Question="Question" />
         <div class="quiz-edit-question-answers-table-container flex-fill flex-grow-1">
+            <h2>Possible answers</h2>
             <table class="table table-bordered quiz-edit-question-answers-table">
                 <thead>
                     <tr>
@@ -24,17 +25,20 @@
                 <tbody>
                     @for (int i = 0; i < sayWhatYouSeeQuestion.Answers.Count; i++)
                     {
-                        var answer = sayWhatYouSeeQuestion.Answers[i];
                         var index = i; // capture the current value of i
                         <tr>
                             <td class="quiz-edit-question-answers-table-answer">
-                                <input type="text" class="form-control quiz-edit-question-input-answer"
-                                       placeholder="Possible answer..." required="required"
-                                       value="@answer"
-                                       @oninput="e => UpdateAnswer(index, e)" />
+                                <textarea class="form-control quiz-edit-question-input-answer" rows="3"
+                                          aria-label="@($"Possible answer {index + 1}")"
+                                          placeholder="Possible answer..." required="required"
+                                          @bind="sayWhatYouSeeQuestion.Answers[index]" @bind:event="oninput"></textarea>
+                                @if (sayWhatYouSeeQuestion.Answers[index]?.Length > 120)
+                                {
+                                    <div class="answer-preview" aria-hidden="true">@sayWhatYouSeeQuestion.Answers[index]</div>
+                                }
                             </td>
                             <td>
-                                <button type="button" class="btn btn-danger" title="Remove answer" @onclick="() => RemoveAnswer(index)">✕</button>
+                                <button type="button" class="btn btn-danger" aria-label="@($"Remove answer {index + 1}")" @onclick="() => RemoveAnswer(index)">✕</button>
                             </td>
                         </tr>
                     }
@@ -69,11 +73,4 @@
         }
     }
 
-    private void UpdateAnswer(int index, ChangeEventArgs e)
-    {
-        if (Question is QuizModels.SayWhatYouSeeQuestion swysq && swysq.Answers != null && index >= 0 && index < swysq.Answers.Count)
-        {
-            swysq.Answers[index] = e.Value?.ToString() ?? string.Empty;
-        }
-    }
 }

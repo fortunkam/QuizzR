@@ -3,14 +3,17 @@
 
 @if (Question != null)
 {
-<div>
-    <input type="text" class="form-control quiz-edit-question-input-text" @bind-value="Question.Title"
-           placeholder="Quiz Question" required="required" />
+<div class="common-question">
+    <label class="question-field">Question
+        <textarea class="form-control quiz-edit-question-input-text" @bind="Question.Title"
+                  placeholder="Quiz question" rows="2" required="required"></textarea>
+    </label>
     <div class="d-flex flex-row quiz-edit-question-panel">
         <div class="d-flex flex-column flex-grow-1 justify-content-start quiz-edit-question-details-panel">
-            <div class="my-2">Enter the image URL:</div>
-            <input type="text" class="form-control quiz-edit-question-input-text quiz-edit-question-input-image-url"
-                   placeholder="Image URL" required="required" @bind-value="Question.ImageUrl" />
+            <label class="question-field">Image URL
+                <input type="text" class="form-control quiz-edit-question-input-text quiz-edit-question-input-image-url"
+                       placeholder="Image URL" required="required" @bind-value="Question.ImageUrl" />
+            </label>
             <div class="my-2">Or search for an image</div>
             <button class="btn btn-success btn-primary-action btn-giphy-search" 
                     data-bs-toggle="modal" data-bs-target="#exampleModal" @onclick="ClearSearch">
@@ -18,13 +21,16 @@
             </button>
 
             <div class="d-flex flex-row quiz-edit-question-input-timeout-container">
-                <div class="quiz-edit-question-input-timeout-label"><span>Timeout</span></div>
+                <label class="quiz-edit-question-input-timeout-label" for="question-timeout">Timeout (seconds)</label>
                 <input type="text" class="form-control quiz-edit-question-input-text quiz-edit-question-input-timeout"
-                       placeholder="Timeout (seconds)" required="required" @bind-value="Question.Timeout" />
+                       id="question-timeout" placeholder="Timeout (seconds)" required="required" @bind-value="Question.Timeout" />
             </div>
         </div>
         <div class="d-flex flex-column">
-            <img class="img-fluid rounded quiz-edit-question-editor-image" src="@Question.ImageUrl" />
+            @if (!string.IsNullOrWhiteSpace(Question.ImageUrl))
+            {
+                <img class="img-fluid rounded quiz-edit-question-editor-image" src="@Question.ImageUrl" alt="Question image preview" />
+            }
         </div>
     </div>
 
@@ -39,7 +45,7 @@
                 <div class="modal-body">
                     <div class="row align-items-center">
                         <div class="input-group mb-3 mt-3">
-                            <input type="text" class="form-control" placeholder="Search Term"
+                            <input type="text" class="form-control" placeholder="Search Term" aria-label="Search term"
                                    @bind-value="_searchTerm" @onkeydown="Enter" />
                             <button type="button" class="btn btn-primary-action" value="Search" @onclick="SearchGiphy">Search</button>
                         </div>
@@ -55,7 +61,9 @@
                                             @foreach (var giphyUrl in giphyUrlBatch)
                                             {
                                                 <td>
-                                                    <img src="@giphyUrl" class="img-giphyresult" data-bs-dismiss="modal" @onclick="@(()=>Question.ImageUrl = @giphyUrl)" />
+                                                    <button type="button" class="giphy-choice" data-bs-dismiss="modal" aria-label="Use this GIF" @onclick="@(()=>Question.ImageUrl = @giphyUrl)">
+                                                        <img src="@giphyUrl" class="img-giphyresult" alt="" />
+                                                    </button>
                                                 </td>
                                             }
                                         </tr>

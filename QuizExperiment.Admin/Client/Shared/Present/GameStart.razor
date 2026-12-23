@@ -3,29 +3,82 @@
 @inject IConfiguration Configuration
 @inject NavigationManager MyNavigationManager
 
-<div class="d-flex flex-column min-vh-100 justify-content-center align-items-center">
-    <div class="my-3 fs-2 fw-bold">Scan the QR code to join the quiz</div>
-    <img class="img-fluid rounded img-qrcode" src="/quiz/qrcode?clientQuizId=@_clientQuizId" />
-    <div class="my-3 fs-4">Or visit <a href="@( Configuration.GetValue<string>("ClientJoinLink") )">@(Configuration.GetValue<string>("ClientJoinLink"))</a> and enter the code</div>
-    <div class="my-3 fs-2 fw-bold">@_clientQuizId</div>
-    <button class="btn btn-success my-3 btn-primary-action" @onclick="@(e=> OnGameStarted.InvokeAsync())">
-        START QUIZ >
-    </button>
-    @if (Users?.Count > 0)
+<section class="present-lobby" aria-labelledby="lobby-title">
+    <div class="lobby-decoration decoration-top-left" aria-hidden="true"></div>
+    <div class="lobby-decoration decoration-top-right" aria-hidden="true"></div>
+    <div class="lobby-decoration decoration-bottom-left" aria-hidden="true"></div>
+    <div class="lobby-decoration decoration-bottom-right" aria-hidden="true"></div>
+    <header class="lobby-heading">
+        <h1 id="lobby-title">Join the quiz</h1>
+        <p>Ask your players to scan the QR code<br class="instruction-break" /> or go to the link and enter the code.</p>
+    </header>
+    @if (_registrationError is not null)
     {
-        <div class="d-flex flex-column justify-content-center align-items-center min-vw-100 player-icon-container">
-            <div class="fs-5">Current players (@(Users.Count))</div>
-            <div class="d-flex flex-wrap mt-1">
-                @foreach (var u in Users)
-                {
-                    <Animate Animation="Animations.ZoomIn" Duration="TimeSpan.FromSeconds(1)" >
-                        <GameStartPlayer PlayerName="@u.Value" />
-                    </Animate>
-                }
-            </div>
-    </div>
+        <p class="lobby-error" role="alert">@_registrationError</p>
     }
-</div>
+    else if (!_isRegistered)
+    {
+        <p role="status">Preparing your quiz lobby…</p>
+    }
+    else
+    {
+        <div class="lobby-stage">
+            <div class="join-content">
+                <div class="qr-card">
+                    <img class="img-fluid" src="/quiz/qrcode?clientQuizId=@_clientQuizId" alt="QR code to join the quiz" />
+                </div>
+                <div class="join-details">
+                    <div class="join-detail">
+                        <span class="join-icon" aria-hidden="true">↗</span>
+                        <a href="@(Configuration.GetValue<string>("ClientJoinLink"))">@(Configuration.GetValue<string>("ClientJoinLink"))</a>
+                    </div>
+                    <div class="join-detail join-code">
+                        <span class="join-icon" aria-hidden="true">#</span>
+                        <span><span class="visually-hidden">Quiz code: </span>@_clientQuizId</span>
+                    </div>
+                </div>
+            </div>
+            <section class="roster-card" aria-labelledby="roster-title">
+                <div class="roster-heading">
+                    <h2 id="roster-title">Players in lobby</h2>
+                    <span class="player-count" aria-label="@($"{Users?.Count ?? 0} players")">@(Users?.Count ?? 0)</span>
+                </div>
+                @if (Users?.Count > 0)
+                {
+                    <p class="roster-description">Showing @Math.Min(Users.Count, PreviewCount) of @Users.Count players</p>
+                    <ul class="roster-preview" tabindex="0" aria-label="Player preview, scroll horizontally to see more">
+                        @foreach (var user in Users.Take(PreviewCount))
+                        {
+                            <li @key="user.Key">
+                                <span class="player-initial" aria-hidden="true">@GetInitial(user.Value)</span>
+                                <span class="player-name">@user.Value</span>
+                            </li>
+                        }
+                    </ul>
+                    @if (Users.Count > PreviewCount)
+                    {
+                        <details class="roster-details">
+                            <summary>View all @Users.Count players</summary>
+                            <ul class="roster-full" tabindex="0" aria-label="Full player roster">
+                                @foreach (var user in Users)
+                                {
+                                    <li @key="user.Key">@user.Value</li>
+                                }
+                            </ul>
+                        </details>
+                    }
+                }
+                else
+                {
+                    <p class="roster-description">Waiting for players to join…</p>
+                }
+            </section>
+            <div class="start-action">
+                <button class="lobby-start" @onclick="@(e => OnGameStarted.InvokeAsync())">Start quiz</button>
+            </div>
+        </div>
+    }
+</section>
 @code {
     [Parameter]
     public EventCallback OnGameStarted { get; set; }
@@ -40,18 +93,30 @@
     public Dictionary<string,string>? Users { get; set; }
 
     private string? _clientQuizId;
+    private const int PreviewCount = 12;
+    private bool _isRegistered;
+    private string? _registrationError;
+
+    private static string GetInitial(string? name)
+    {
+        var trimmed = name?.Trim();
+        return string.IsNullOrEmpty(trimmed) ? "?" : System.Globalization.StringInfo.GetNextTextElement(trimmed).ToUpperInvariant();
+    }
 
     protected override async Task OnInitializedAsync()
     {
-        var response = await Http.GetAsync($"quiz/newid?questionSetId={QuestionSetId}");
-        if (!response.IsSuccessStatusCode)
+        try
         {
-            var errorMessage = response.ReasonPhrase;
-            Console.WriteLine($"There was an error getting the list of quizzes! {errorMessage}");
-            return;
+            var response = await Http.GetAsync($"quiz/newid?questionSetId={QuestionSetId}");
+            response.EnsureSuccessStatusCode();
+            _clientQuizId = await response.Content.ReadAsStringAsync();
+            await OnGameRegistered.InvokeAsync(_clientQuizId);
+            _isRegistered = true;
         }
-        _clientQuizId = await response.Content.ReadAsStringAsync();
-        await OnGameRegistered.InvokeAsync(_clientQuizId);
-        return;
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Unable to prepare quiz lobby: {ex.Message}");
+            _registrationError = "Unable to prepare the quiz lobby. Please refresh the page and try again.";
+        }
     }
 }

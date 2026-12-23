@@ -3,14 +3,19 @@
 @{
     if(Question != null)
     {
-        <div class="d-flex flex-column min-vh-100 justify-content-center align-items-center quiz-page">
-            <h1 class="h1 text-center px-3">@Question.Title</h1>
-            <img class="img-fluid rounded img-quiz my-3 px-3" src="@Question.ImageUrl" />
-            <div class="quiz-button-container swys-container d-flex flex-column align-items-center w-100 px-3" style="max-width: 400px;">
+        <section class="d-flex flex-column justify-content-center align-items-center quiz-page player-question-screen"
+                 aria-labelledby="player-question-title">
+            <header class="player-question-paper">
+                <p class="player-kicker">Here's the question</p>
+                <h1 id="player-question-title" class="player-question-title">@Question.Title</h1>
+            </header>
+            <img class="img-fluid rounded img-quiz my-3 px-3 player-question-image" src="@Question.ImageUrl" alt="Visual prompt for the question" />
+            <div class="quiz-button-container swys-container d-flex flex-column align-items-center w-100 px-3 player-answer-list">
+                <label class="visually-hidden" for="userAnswerInput">Type your answer</label>
                 <input type="text" class="form-control quiz-edit-question-input-answer mb-2" placeholder="Type your answer..." @bind="UserAnswer" @bind:event="oninput" id="userAnswerInput" />
-                <button class="btn btn-success btn-primary-action w-100" @onclick="SubmitAnswer">Submit</button>
+                <button type="button" class="btn btn-success btn-primary-action w-100" @onclick="SubmitAnswer">Submit</button>
             </div>
-        </div>
+        </section>
     }
 }
 

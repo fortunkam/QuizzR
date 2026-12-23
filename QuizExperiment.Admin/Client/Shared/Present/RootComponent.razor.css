@@ -1,0 +1,46 @@
+.presenter-stage { min-width: 0; background: #f8f0de; color: #302333; }
+.presenter-loading { padding: 3rem; text-align: center; }
+.presenter-stage ::deep .quiz-page { min-height: calc(100vh - 56px); padding: 2rem 1rem 3rem; overflow: visible; text-align: center; }
+.presenter-stage ::deep .question-progress-container,
+.presenter-stage ::deep .next-question-fixed-container { position: static; float: none; width: auto; max-width: none; }
+.presenter-stage ::deep .question-progress-container { display: flex; align-items: center; justify-content: center; gap: 1rem; background: #fffaf0; border: 2px solid #643b58; border-radius: 18px; padding: .4rem 1rem; }
+.presenter-stage ::deep .question-player-count { margin: 0; }
+.presenter-stage ::deep .question-container { width: min(100%, 1000px); margin: 1.5rem auto 0; min-width: 0; }
+.presenter-stage ::deep .quiz-admin-question-title { width: 100%; margin: 0 0 1rem; padding: 1rem; background: #fffaf0; border: 3px solid #302333; border-radius: 20px; overflow-wrap: anywhere; }
+.presenter-stage ::deep .img-quiz { max-width: min(100%, 400px); height: auto; object-fit: contain; margin: .5rem auto; }
+.presenter-stage ::deep .quiz-admin-button-container { width: min(100%, 900px); max-width: 900px; }
+.presenter-stage ::deep .btn-admin-quiz { display: flex; align-items: center; gap: 1rem; min-height: 110px; height: auto; padding: 1rem; text-align: left; }
+.presenter-stage ::deep .btn-admin-quiz > span:first-child { flex: 0 0 auto; margin: 0; font-size: 1.5rem; }
+.presenter-stage ::deep .btn-quiz-question-0 { color: #302333; }
+.presenter-stage ::deep .btn-quiz-question-1 { background: #126366; color: white; }
+.presenter-stage ::deep .btn-quiz-question-2 { background: #ae3425; color: white; }
+.presenter-stage ::deep .btn-quiz-question-3 { background: #643b58; color: white; }
+.presenter-stage ::deep .presenter-answer.btn-quiz-question-1 { background: #ba3028; }
+.presenter-stage ::deep .presenter-answer.btn-quiz-question-2 { background: #176d70; }
+.presenter-stage ::deep .quiz-question-text { min-width: 0; min-height: 0; height: auto; text-align: left; line-height: 1.4; overflow: visible; overflow-wrap: anywhere; white-space: normal; }
+.presenter-stage ::deep .btn-admin-quiz-true-false { justify-content: center; }
+.presenter-stage ::deep .presenter-result { padding-inline: clamp(1rem, 5vw, 4rem); }
+.presenter-stage ::deep .presenter-correct-text { width: min(100%, 900px); overflow-wrap: anywhere; white-space: normal; }
+.presenter-stage ::deep .btn-correct-answer { display: grid; place-items: center; border: 3px solid #302333; color: #302333; }
+.presenter-stage ::deep .btn-answer-1,
+.presenter-stage ::deep .btn-answer-2,
+.presenter-stage ::deep .btn-answer-3,
+.presenter-stage ::deep .btn-answer-true,
+.presenter-stage ::deep .btn-answer-false { color: white; }
+.presenter-stage ::deep .podium-column { width: min(100%, 800px); margin: auto; overflow-wrap: anywhere; }
+.presenter-stage ::deep .table-podium { width: min(100%, 600px); color: #302333; border-collapse: separate; border-spacing: 0; box-shadow: 6px 6px 0 #643b58; }
+.presenter-stage ::deep .table-podium tbody tr:nth-child(1) { background: #ffdf87; font-weight: 800; }
+.presenter-stage ::deep .table-podium tbody tr:nth-child(2) { background: #f5dfb1; }
+.presenter-stage ::deep .table-podium tbody tr:nth-child(3) { background: #fcebd3; }
+.presenter-stage ::deep .presenter-empty-results { display: grid; place-content: center; }
+.quiz-present-audio-container { position: static; padding: 1rem; text-align: center; background: #643b58; color: white; }
+.quiz-present-audio-container audio { max-width: 100%; }
+.quiz-present-audio-container a { color: white; }
+.presenter-stage ::deep button:focus-visible, .quiz-present-audio-container a:focus-visible { outline: 3px solid #d94a35; outline-offset: 4px; }
+@media (max-width: 560px) {
+    .presenter-stage ::deep .quiz-admin-button-container { grid-template-columns: 1fr; }
+    .presenter-stage ::deep .quiz-page { padding-inline: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .presenter-stage ::deep .progress-ring__circle { transition: none; }
+}

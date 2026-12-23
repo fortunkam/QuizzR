@@ -1,0 +1,180 @@
+.player-question-screen {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-width: 0;
+    min-height: calc(100vh - 56px);
+    min-height: calc(100dvh - 56px);
+    height: auto;
+    padding: clamp(1.5rem, 5vw, 3rem) 1rem 4rem;
+    overflow: visible;
+    color: #07333d;
+    background:
+        radial-gradient(circle at 0 100%, #f9b52e 0 3rem, transparent 3.05rem),
+        radial-gradient(circle at 70% 105%, #217c7d 0 5rem, transparent 5.05rem),
+        repeating-linear-gradient(115deg, rgba(113, 81, 43, .018) 0 1px, transparent 1px 5px),
+        #f7eedc;
+}
+
+.player-question-screen::before,
+.player-question-screen::after {
+    position: absolute;
+    z-index: -1;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: #d84532;
+    clip-path: polygon(85% 0, 100% 100%, 0 78%);
+    content: "";
+    pointer-events: none;
+}
+
+.player-question-screen::before {
+    top: .65rem;
+    right: .75rem;
+}
+
+.player-question-screen::after {
+    right: 1rem;
+    bottom: .7rem;
+    transform: rotate(12deg);
+}
+
+.player-question-paper {
+    width: min(100%, 34rem);
+    padding: clamp(1.5rem, 6vw, 2.75rem);
+    color: #07333d;
+    background:
+        repeating-linear-gradient(120deg, rgba(135, 101, 57, .025) 0 1px, transparent 1px 5px),
+        #fbf3e4;
+    border: 1px solid #e8d9bf;
+    border-radius: 2rem 1.7rem 2.2rem 1.6rem / 1.7rem 2rem 1.6rem 2rem;
+    box-shadow: 0 4px 0 #e7d8bd, 0 8px 14px rgba(74, 49, 25, .16);
+}
+
+.player-question-paper .player-question-title {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    color: inherit;
+    font-size: clamp(1.6rem, 6vw, 2.5rem);
+    line-height: 1.16;
+}
+
+.player-answer-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .8rem;
+    width: min(100%, 34rem);
+    max-width: 34rem;
+    min-width: 0;
+    margin: 1.1rem auto 0;
+}
+
+.player-answer-button {
+    position: relative;
+    inset: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 4.75rem;
+    height: auto;
+    padding: .65rem 1rem;
+    border: 1px solid rgba(59, 39, 26, .24);
+    border-radius: 1.15rem 1.35rem 1rem 1.25rem;
+    text-align: left;
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    line-height: 1.35;
+    box-shadow: 0 3px 0 rgba(87, 52, 30, .22), 0 5px 9px rgba(87, 52, 30, .1);
+    transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.player-answer-button:nth-child(4n + 1),
+.player-answer-button:nth-child(4n + 1):hover {
+    color: #07333d;
+    background: #ffba35;
+}
+
+.player-answer-button:nth-child(4n + 2),
+.player-answer-button:nth-child(4n + 2):hover {
+    color: #fffaf0;
+    background: #ba3028;
+}
+
+.player-answer-button:nth-child(4n + 3),
+.player-answer-button:nth-child(4n + 3):hover {
+    color: #fffaf0;
+    background: #176d70;
+}
+
+.player-answer-button:nth-child(4n + 4),
+.player-answer-button:nth-child(4n + 4):hover {
+    color: #fffaf0;
+    background: #67334e;
+}
+
+.player-answer-button:hover {
+    transform: translateY(-2px);
+}
+
+.player-answer-button:focus-visible {
+    z-index: 1;
+    outline: 3px solid #07333d;
+    outline-offset: 3px;
+}
+
+.player-answer-button > .player-answer-letter {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 2.65rem;
+    width: 2.65rem;
+    min-width: 2.65rem;
+    min-height: 2.65rem;
+    margin: 0;
+    border: 1px solid rgba(59, 39, 26, .3);
+    border-radius: 50%;
+    background: #fbf3e4;
+    color: #07333d;
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 0 2px 2px rgba(53, 35, 22, .18);
+}
+
+.player-answer-button > .multiple-choice-answer-text {
+    display: block;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    white-space: normal;
+    text-overflow: clip;
+    font-size: clamp(1.05rem, 3.8vw, 1.3rem);
+    line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .player-answer-button {
+        transition: none;
+    }
+
+    .player-answer-button:hover {
+        transform: none;
+    }
+}

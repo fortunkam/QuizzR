@@ -8,7 +8,7 @@
 @inject HttpClient Http
 @inject IApplicationInsights AppInsights
 
-
+<div class="presenter-stage">
 @if (_isLoaded)
 {
     
@@ -53,6 +53,14 @@
         }
 
 }
+else if (_loadError)
+{
+    <p class="presenter-loading" role="alert">Unable to load the quiz or connect. Please refresh the page and try again.</p>
+}
+else
+{
+    <p class="presenter-loading" role="status">Loading quiz and connecting…</p>
+}
 
 <div class="quiz-present-audio-container">
     <audio controls loop>
@@ -60,7 +68,7 @@
     </audio>
     <div class="quiz-present-audio-description">Music is <a href="https://freemusicarchive.org/music/timtaj/corporate-background-music-for-advertising/corporate-background/">&quot;Corporate Background&quot; by TimTaj</a>, from Free Music Archive under CC BY-NC-ND licence</div>
 </div>
-
+</div>
 
 
 @code {
@@ -77,6 +85,7 @@
     private string? _clientQuizId;
 
     private bool _isLoaded = false;
+    private bool _loadError = false;
 
     private QuestionSet? _questionSet = null;
 
@@ -212,6 +221,8 @@
 
     protected override async Task OnInitializedAsync()
     {
+        try
+        {
         //Load the requested question set
 
         var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
@@ -236,6 +247,7 @@
         {
             var errorMessage = response.ReasonPhrase;
             Console.WriteLine($"There was an error getting the quiz! {errorMessage}");
+            _loadError = true;
             return;
         }
 
@@ -293,7 +305,12 @@
         await _hubConnection.StartAsync();
 
         _isLoaded = true;
-
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Unable to load the quiz or connect: {ex.Message}");
+            _loadError = true;
+        }
 
     }
 

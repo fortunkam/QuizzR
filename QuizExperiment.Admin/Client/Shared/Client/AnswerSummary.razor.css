@@ -1,0 +1,16 @@
+.player-feedback-screen {
+    width: 100%;
+    min-width: 0;
+    min-height: calc(100vh - 56px);
+    min-height: calc(100dvh - 56px);
+    height: auto;
+    padding: clamp(1.25rem, 4vw, 2.5rem) 1rem;
+    overflow: visible;
+}
+
+.player-feedback-answer {
+    width: min(100%, 56rem);
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}

@@ -3,27 +3,27 @@
 @if(Question is not null)
 {
     <!-- Question Item -->
-    <div class="quiz-edit-question-item d-flex flex-column align-items-center @(Question.IsValid ? "" : "quiz-edit-question-item-validation-failed")">
-        <div class="quiz-edit-question-item-validation-icon">
-            !
-        </div>
-        <div class="quiz-edit-question-item-title fw-bold">@QuestionIndex) @Question.Title</div>
-
-        <img class="img-fluid rounded quiz-edit-question-item-img" src="@Question.ImageUrl" />
-
-        <div class="d-flex quiz-edit-question-item-controls align-items-center">
-            <button class="quiz-edit-question-item-edit" title="edit" @onclick="@(e=> OnEditQuestion.InvokeAsync(Question))">
-                ✏️
+    <div class="quiz-edit-question-item @(Question.IsValid ? "" : "quiz-edit-question-item-validation-failed") @(IsSelected ? "is-selected" : "")">
+        <button class="question-select" aria-current="@(IsSelected ? "true" : null)" @onclick="@(e=> OnEditQuestion.InvokeAsync(Question))">
+            <span class="question-number">@QuestionIndex</span>
+            <span class="quiz-edit-question-item-title">@(string.IsNullOrWhiteSpace(Question.Title) ? "Untitled question" : Question.Title)</span>
+        </button>
+        @if (!Question.IsValid)
+        {
+            <div class="question-invalid">Needs attention</div>
+        }
+        <div class="quiz-edit-question-item-controls">
+            <button class="quiz-edit-question-item-edit" aria-label="@($"Edit question {QuestionIndex}")" @onclick="@(e=> OnEditQuestion.InvokeAsync(Question))">
+                Edit
             </button>
-            <button class="btn btn-outline-secondary btn-sm ms-2" title="Move Up" @onclick="MoveUp" disabled="@(IsFirst)">
+            <button class="question-move" aria-label="@($"Move question {QuestionIndex} up")" @onclick="MoveUp" disabled="@(IsFirst)">
                 ▲
             </button>
-            <button class="btn btn-outline-secondary btn-sm ms-1" title="Move Down" @onclick="MoveDown" disabled="@(IsLast)">
+            <button class="question-move" aria-label="@($"Move question {QuestionIndex} down")" @onclick="MoveDown" disabled="@(IsLast)">
                 ▼
             </button>
-            <div class="flex-grow-1"></div>
-            <button class="quiz-edit-question-item-delete" title="delete" @onclick="@(e=> OnDeleteQuestion.InvokeAsync(Question))">
-                🗑️
+            <button class="quiz-edit-question-item-delete" aria-label="@($"Delete question {QuestionIndex}")" @onclick="@(e=> OnDeleteQuestion.InvokeAsync(Question))">
+                Delete
             </button>
         </div>
     </div>
@@ -54,6 +54,9 @@
 
     [Parameter]
     public bool IsLast { get; set; }
+
+    [Parameter]
+    public bool IsSelected { get; set; }
 
     private async Task MoveUp() => await OnMoveUp.InvokeAsync(QuestionIndex - 1);
     private async Task MoveDown() => await OnMoveDown.InvokeAsync(QuestionIndex - 1);

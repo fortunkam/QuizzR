@@ -1,10 +1,54 @@
 using System.Text.Json;
+using QuizExperiment.Models.Client;
 using Xunit;
 
 namespace QuizExperiment.Models.Test
 {
     public class JsonSerializationTests
     {
+        [Fact]
+        public void LongMultipleChoiceOptions_RoundTripAndReachClientUnchanged()
+        {
+            var answers = new[]
+            {
+                new string('a', 250),
+                new string('b', 500),
+                string.Concat(Enumerable.Repeat("café 日本語 👩🏽‍💻 ", 25)),
+                string.Concat(Enumerable.Repeat("unbroken", 80))
+            };
+            var original = new QuestionSet
+            {
+                Title = "Long answers",
+                Questions = new List<Question>
+                {
+                    new MultipleChoiceQuestion
+                    {
+                        Title = "Choose an answer",
+                        ImageUrl = "https://example.com/image.png",
+                        Options = answers,
+                        CorrectAnswerIndex = 3,
+                        Timeout = 30
+                    }
+                }
+            };
+            var options = new JsonSerializerOptions();
+            options.Converters.Add(new PolymorphicQuestionConverter());
+            options.Converters.Add(new PolymorphicQuestionListConverter());
+
+            var json = JsonSerializer.Serialize(original, options);
+            var restored = JsonSerializer.Deserialize<QuestionSet>(json, options);
+            var question = Assert.IsType<MultipleChoiceQuestion>(Assert.Single(restored!.Questions!));
+            Assert.True(question.IsValid);
+            Assert.Equal(answers, question.Options);
+            Assert.Equal(3, question.CorrectAnswerIndex);
+
+            var clientQuestion = Assert.IsType<ClientMultipleChoiceQuestion>(question.ToClientQuestion());
+            var clientJson = JsonSerializer.Serialize<ClientQuestion>(clientQuestion);
+            var restoredClient = Assert.IsType<ClientMultipleChoiceQuestion>(
+                JsonSerializer.Deserialize<ClientQuestion>(clientJson));
+            Assert.Equal(answers, restoredClient.Options);
+        }
+
         [Fact]
         public void DeserializeAndReserialize_V1Schema_PrintsOutput()
         {

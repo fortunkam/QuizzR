@@ -10,82 +10,48 @@
 {
     if(_questionSet is not null)
     {
-        <!--Page Title bar -->
-        <nav class="navbar navbar-dark" style="background-color: #585555; margin-top: 69px">
-            <div class="container-fluid">
-                <span class="ms-4 fs-4 text-light" style="padding-left:70px;">Quiz Editor</span>
-                <div class="d-flex flex-row align-items-center justify-content-end">
-                    <div class="mx-2">
-                        <button class="btn btn-outline-danger text-light title-bar-button" @onclick="SaveAndClose">Close</button>
-                    </div>
-                    <div class="mx-2">
-                        <button class="btn btn-outline-primary text-light title-bar-button" @onclick="SaveAndContinue">Save</button>
-                    </div>
-                    <div class="mx-2">
-                        <button class="btn btn-outline-warning text-light title-bar-button" @onclick="SaveAndPresent">Present</button>
-                    </div>
-                </div>
+        <main class="admin-editor">
+        <header class="editor-heading">
+            <div><p class="eyebrow">QUIZ WORKSPACE</p><h1>Quiz editor</h1><p>Make something worth playing.</p></div>
+            <div class="editor-actions">
+                <button class="editor-secondary" @onclick="SaveAndClose">Save &amp; close</button>
+                <button class="editor-secondary" @onclick="SaveAndContinue">Save</button>
+                <button class="btn btn-primary-action" @onclick="SaveAndPresent">Save &amp; present</button>
             </div>
-        </nav>
-        <!--Quiz Title bar -->
-        <nav class="navbar navbar-dark" style="background-color: #979696;">
-            <div class="container-fluid">
-                <div class="d-flex flex-row align-items-center w-50" style="padding-left:93px;">
-                    <div class="pe-3">
-                        <span class="fs-5 text-light">Quiz Name</span>
-                    </div>
-                    <div class="flex-fill">
-                        <input @bind="@_questionSet.Title" type="text" class="form-control" placeholder="Quiz name" required="required" />
-                    </div>
-                </div>
-                <div class="d-flex flex-row align-items-center w-50" style="padding-left:93px;padding-right:93px;">
-                    <div class="pe-3">
-                        <span class="fs-5 text-light">Folder (Optional)</span>
-                    </div>
-                    <div class="flex-fill">
-                        <input @bind="@FolderPath" type="text" class="form-control" placeholder="Folder Path (e.g. top/2025)" />
-                    </div>
-                </div>
-            </div>
-        </nav>
-
-        if (!AreAllQuestionsValid)
+        </header>
+        <section class="quiz-details" aria-label="Quiz details">
+            <label>Quiz name
+                <input @bind="@_questionSet.Title" type="text" class="form-control" placeholder="Quiz name" required="required" />
+            </label>
+            <label>Folder (optional)
+                <input @bind="@FolderPath" type="text" class="form-control" placeholder="Folder path (e.g. top/2025)" />
+            </label>
+        </section>
+        @if (!AreAllQuestionsValid)
         {
-            <!-- Question Set Validation Message -->
-            <nav class="navbar navbar-danger navbar-question-validation">
-                <div class="container-fluid">
-                    <div class="d-flex flex-row align-items-center w-50" style="padding-left:93px;">
-                        <div class="flex-fill">
-                            <span class="fs-5 text-light">Make sure all questions have a correct answer, title, image and timeout!</span>
-                        </div>
-                    </div>
-                </div>
-            </nav>
+            <div class="editor-validation" role="status">Make sure all questions have a correct answer, title, image and timeout!</div>
         }
 
-
-        <div class="d-flex flex-column justify-content-center quiz-edit-question">
-            <div class="d-flex flex-row quiz-edit-question-list-panel flex-fill">
-                <div class="flex-grow-1 quiz-edit-question-scroll-panel">
+        <div class="quiz-edit-question">
+            <div class="quiz-edit-question-list-panel">
+                <section class="quiz-edit-question-scroll-panel" aria-label="Question editor">
                     @if(_currentQuestion == null)
                     {
-                        <div class="d-flex flex-column align-items-center">
-                            <div class="my-3 fs-4 fw-bold">Click the "+ NEW QUESTION" button to begin building your quiz</div>
-                        </div>
+                        <div class="editor-empty"><h2>Let's make a question</h2><p>Choose “New question” to begin building your quiz.</p></div>
                     }
                     else
                     {
                         if (_currentQuestion is QuizModels.MultipleChoiceQuestion)
                         {
-                            <SingleAnswerMultiSelectQuestion Question="_currentQuestion" />
+                            <SingleAnswerMultiSelectQuestion @key="_currentQuestion" Question="_currentQuestion" />
                         }
                         else if(_currentQuestion is QuizModels.TrueFalseQuestion)
                         {
-                            <TrueFalseQuestion Question="_currentQuestion" />
+                            <TrueFalseQuestion @key="_currentQuestion" Question="_currentQuestion" />
                         }
                         else if (_currentQuestion is QuizModels.SayWhatYouSeeQuestion)
                         {
-                            <SayWhatYouSeeQuestion Question="_currentQuestion" />
+                            <SayWhatYouSeeQuestion @key="_currentQuestion" Question="_currentQuestion" />
                         }
                         else
                         {
@@ -95,15 +61,21 @@
                         }
                         
                     }
-                </div>
+                </section>
                 <QuestionList Questions="_questions"
+                    CurrentQuestion="_currentQuestion"
                     OnEditQuestion="OnEditQuestion"
                     OnDeleteQuestion="OnDeleteQuestion"
                     OnAddQuestion="OnAddQuestion"
                     OnAddGeneratedQuestion="OnAddGeneratedQuestion"/>
             </div>
         </div>
+        </main>
     }
+}
+else
+{
+    <main class="admin-editor"><p role="status">@(_loadError ?? "Loading quiz…")</p></main>
 }
 
 @code {
@@ -114,6 +86,7 @@
     public string? FolderPath { get; set; }
 
     private bool _isLoaded = false; 
+    private string? _loadError;
 
     private string? OriginalFolderPath { get; set; }
 
@@ -133,6 +106,8 @@
     private void OnDeleteQuestion(Question question)
     {
         _questions.Remove(question);
+        if (_currentQuestion == question)
+            _currentQuestion = _questions.FirstOrDefault();
     }
 
     private void OnAddQuestion(string questionType)
@@ -199,6 +174,7 @@
         {
             var errorMessage = response.ReasonPhrase;
             Console.WriteLine($"There was an error getting the quiz! {errorMessage}");
+            _loadError = "Unable to load this quiz. Please refresh and try again.";
             return;
         }
 

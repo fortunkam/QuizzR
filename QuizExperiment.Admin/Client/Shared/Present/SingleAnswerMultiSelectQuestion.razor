@@ -17,12 +17,10 @@
                     {
                         var answer = Question.Options[i];
                         var index = i;
-                        <button class="btn btn-admin-quiz btn-quiz-question-@index" value="@index">
-                            <span>@(index.GetButtonNameFromIndex())</span>
-                            <div class="quiz-question-text d-flex justify-content-center">
-                                <div class="align-self-center">@answer</div>
-                            </div>
-                        </button>
+                        <div class="btn-admin-quiz btn-quiz-question-@index presenter-answer">
+                            <span class="presenter-answer-label">@(index.GetButtonNameFromIndex())</span>
+                            <div class="quiz-question-text">@answer</div>
+                        </div>
 
 
                     }

@@ -3,14 +3,24 @@
 @{
     if(Question != null)
     {
-        <div class="d-flex flex-column min-vh-100 justify-content-center align-items-center quiz-page">
-            <h1 class="h1 text-center quiz-client-title px-3">@Question.Title</h1>
-            <div class="quiz-button-container">
-                <button class="btn btn-client-quiz-true-false btn-quiz-true" @onclick="@(e => SubmitAnswer(true))" value="1"><span>True</span></button>
-                <button class="btn btn-client-quiz-true-false btn-quiz-false" @onclick="@(e => SubmitAnswer(false))" value="2"><span>False</span></button>
-
+        <section class="d-flex flex-column justify-content-center align-items-center quiz-page player-question-screen"
+                 aria-labelledby="player-question-title">
+            <header class="player-question-paper">
+                <p class="player-kicker">Here's the question</p>
+                <h1 id="player-question-title" class="player-question-title">@Question.Title</h1>
+            </header>
+            <p class="player-answer-prompt">Choose one answer</p>
+            <div class="quiz-button-container player-answer-list" role="group" aria-label="Choose true or false">
+                <button type="button" class="btn btn-client-quiz-true-false btn-quiz-true player-answer-button"
+                        @onclick="@(e => SubmitAnswer(true))" value="1">
+                    <span>True</span>
+                </button>
+                <button type="button" class="btn btn-client-quiz-true-false btn-quiz-false player-answer-button"
+                        @onclick="@(e => SubmitAnswer(false))" value="2">
+                    <span>False</span>
+                </button>
             </div>
-        </div>
+        </section>
     }
 }
 

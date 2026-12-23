@@ -2,7 +2,6 @@
 @* Full credit to https://github.com/ebattulga/TestCountDown for this countdown timer*@
  <div>
     <style>
-        canvas { display: block; width: 100vw; height: 100vh; }
         .progress-ring { position: absolute; width: 100px; height: 100px; }
         .progress-ring__circle { transition: 0.35s stroke-dashoffset; transform-origin: 50% 50%;transform:rotate(-90deg); }
         .timer { width: 100px; height: 100px; }
@@ -10,8 +9,6 @@
             .timer{transform:scale(0.7)}
         }
     </style>
-    <canvas id="c" style="position:absolute;">
-    </canvas>
     <div class="timer">
          <div style="position:relative;height:100px;">
             <svg class="progress-ring">

@@ -6,6 +6,7 @@ using Blazorise.Bootstrap;
 using Blazorise.Icons.FontAwesome;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
+using Microsoft.AspNetCore.Components.Authorization;
 using Plk.Blazor.DragDrop;
 using QuizExperiment.Admin.Client;
 
@@ -35,6 +36,13 @@ builder.Services.AddMsalAuthentication(options =>
     options.ProviderOptions.DefaultAccessTokenScopes.Add("openid");
     options.ProviderOptions.DefaultAccessTokenScopes.Add("offline_access");
 });
+
+// A local browser can exercise guarded pages without signing in. Never select
+// this provider for production or when a development server is remotely hosted.
+if (builder.HostEnvironment.IsDevelopment() && new Uri(builder.HostEnvironment.BaseAddress).IsLoopback)
+{
+    builder.Services.AddScoped<AuthenticationStateProvider, LocalDevelopmentAuthenticationStateProvider>();
+}
 
 builder.Services.AddBlazorApplicationInsights(config =>
 {

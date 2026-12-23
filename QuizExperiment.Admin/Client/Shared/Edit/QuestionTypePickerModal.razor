@@ -45,7 +45,11 @@
     [Parameter]
     public EventCallback<string?> OnQuestionTypeSelected { get; set; }
 
-    public void Show() => IsVisible = true;
+    public void Show()
+    {
+        IsVisible = true;
+        StateHasChanged();
+    }
 
     private async Task MultipleChoiceClicked()
     {

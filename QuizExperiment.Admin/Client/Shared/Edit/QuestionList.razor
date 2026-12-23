@@ -1,22 +1,24 @@
 ﻿@using QuizExperiment.Models
 
-<div class="quiz-edit-question-list-container d-flex flex-column align-items-center">
+<aside class="quiz-edit-question-list-container" aria-label="Questions">
+    <div class="question-list-heading"><h2>Questions</h2><span class="quiz-edit-question-count">@(Questions?.Count ?? 0) question@(GetQuestionCountSuffix())</span></div>
     <div class="quiz-edit-question-add-container">
-        <button class="btn btn-success my-3 btn-primary-action" @onclick="ShowQuestionTypeModal">
-            + NEW QUESTION
+        <button class="btn btn-primary-action" @onclick="ShowQuestionTypeModal">
+            + New question
         </button>
-        <button class="btn btn-success btn-copilot" style="padding:3px" data-bs-toggle="modal" data-bs-target="#copilotModal">
-            <img src="images/copilot.png" style="height:30px;" />
+        <button class="btn btn-copilot" data-bs-toggle="modal" data-bs-target="#copilotModal" aria-label="Create a question with AI">
+            <img src="images/copilot.png" height="30" alt="" />
         </button>
     </div>
-    <div class="quiz-edit-question-count fs-5">@(Questions?.Count) question@(GetQuestionCountSuffix())</div>
-    <div class="d-flex flex-column quiz-edit-question-list flex-grow-1 flex-fill">
+    <div class="quiz-edit-question-list">
         @if (Questions is not null)
         {
             for (int i = 0; i < Questions.Count; i++)
             {
                 <QuestionListItem Question="Questions[i]"
+                    @key="Questions[i]"
                     QuestionIndex="@(i + 1)"
+                    IsSelected="@(Questions[i] == CurrentQuestion)"
                     OnEditQuestion="OnEditQuestion"
                     OnDeleteQuestion="OnDeleteQuestion"
                     OnMoveUp="OnMoveUp"
@@ -26,7 +28,7 @@
             }
         }
     </div>
-</div>
+</aside>
 
 <QuestionTypePickerModal @ref="_questionTypeModal" OnQuestionTypeSelected="OnQuestionTypeSelected" />
 <CopilotModal AddNewQuestion="OnAddGeneratedQuestion" />
@@ -34,6 +36,9 @@
 @code {
     [Parameter]
     public List<Question>? Questions { get; set; }
+
+    [Parameter]
+    public Question? CurrentQuestion { get; set; }
 
     [Parameter]
     public EventCallback<Question> OnEditQuestion { get; set; }

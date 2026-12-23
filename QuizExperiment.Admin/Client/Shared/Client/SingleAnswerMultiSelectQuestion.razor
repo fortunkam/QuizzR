@@ -4,18 +4,27 @@
     if(Question != null)
     {
 
-        <div class="d-flex flex-column min-vh-100 justify-content-center align-items-center quiz-page">
-            <h1 class="h1 text-center quiz-client-title px-3">@Question.Title</h1>
-            <div class="quiz-button-container">
+        <section class="d-flex flex-column justify-content-center align-items-center quiz-page player-question-screen"
+                 aria-labelledby="player-question-title">
+            <header class="player-question-paper">
+                <h1 id="player-question-title" class="player-question-title">@Question.Title</h1>
+            </header>
+            <div class="quiz-button-container player-answer-list" role="group" aria-label="Choose one answer">
                 @for (var i = 0; i < Question.Options?.Count; i++)
                 {
                     var answer = Question.Options[i];
                     var index = i;
-                    <button class="btn btn-client-quiz btn-quiz-@i" @onclick="@(e => SubmitAnswer(index))" value="@index"><span>@(index.GetButtonNameFromIndex())</span><span class="multiple-choice-answer-text">@answer</span></button>
+                    <button type="button"
+                            class="btn btn-client-quiz btn-quiz-@i player-answer-button"
+                            aria-label="@($"Option {index.GetButtonNameFromIndex()}: {answer}")"
+                            @onclick="@(e => SubmitAnswer(index))"
+                            value="@index">
+                        <span class="player-answer-letter" aria-hidden="true">@index.GetButtonNameFromIndex()</span>
+                        <span class="multiple-choice-answer-text">@answer</span>
+                    </button>
                 }
-
             </div>
-        </div>
+        </section>
     }
 }
 

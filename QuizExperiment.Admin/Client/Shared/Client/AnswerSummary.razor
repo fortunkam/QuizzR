@@ -5,8 +5,9 @@
     var correctAnswerText = answerDetails?.description ?? "Unknown answer";
 }
 
-<div class="d-flex flex-column min-vh-100 justify-content-center align-items-center quiz-page">
-    
+<section class="d-flex flex-column justify-content-center align-items-center quiz-page player-feedback-screen">
+    <div class="player-paper-card player-feedback-card">
+    <p class="player-kicker">Answer reveal</p>
     @if (MyAnswer == CorrectAnswer)
     {
         <div class="my-3 fs-2 fw-bold px-3 text-center">Correct!</div>
@@ -18,7 +19,7 @@
     {
 
         <div class="my-3 fs-2 fw-bold px-3 text-center">Better luck next time!</div>
-        <div class="my-3 fs-4 px-3 text-center">The correct answer was <strong>@correctAnswerText</strong>.</div>
+        <div class="my-3 fs-4 px-3 text-center player-feedback-answer">The correct answer was <strong>@correctAnswerText</strong>.</div>
         <div class="answer-icon answer-wrong">
             <span class="oi oi-x" title="icon name" aria-hidden="true"></span>
         </div>
@@ -32,7 +33,8 @@
     {
         <div class="my-3 fs-4 px-3 text-center">That was the last question, check the presenters screen to see how you did!</div>
     }
-</div>
+    </div>
+</section>
 
 @code {
         [Parameter]
